@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - CASJU</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+ <!-- NAVBAR GLOBAL (Copia este bloque idéntico en cada archivo HTML) -->
+<header>
+    <div class="container navbar">
+        <!-- CONTENEDOR DEL LOGO INTERACTIVO -->
+        <div class="logo-container">
+            <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+                <!-- Usamos la imagen que recortaste. Si está en una carpeta, recuerda poner 'img/logo.png' -->
+                <img src="/img/WhatsApp Image 2026-06-28 at 11.48.00 AM-Photoroom.png" alt="Logo CASJU" class="nav-logo" onerror="this.style.display='none'">
+                <div class="logo">CASJU<span>Eventos Integrales</span></div>
+            </a>
+        </div>
+        
+        <nav>
+            <ul>
+                <!-- Nota: Mueve la clase 'active' al enlace de la página en la que estés trabajando -->
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="ia-cotizacion.html">¿Cómo funciona?</a></li>
+                <li><a href="proveedores.html">Proveedores</a></li>
+                <li><a href="simulacion.html">Inspiración e IA</a></li>
+                <li><a href="paquetes.html">Paquetes</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+        </nav>
+        <div class="nav-buttons">
+            <a href="dashboard.html" class="btn btn-outline">Ver demo</a>
+            <a href="ia-cotizacion.html" class="btn btn-gold">Quiero mi evento</a>
+        </div>
+    </div>
+</header>
+
+    <section style="padding-top: 140px;">
+        <div class="container">
+            <h2 class="section-title">Tu Dashboard Personalizado</h2>
+            <p class="section-subtitle">Información recuperada en tiempo real de tus selecciones</p>
+            
+            <div class="dash-preview">
+                <div class="dash-widgets">
+                    <div class="widget">
+                        <h4>Tipo de Evento</h4>
+                        <p id="dashType">Boda Demo</p>
+                    </div>
+                    <div class="widget">
+                        <h4>Invitados</h4>
+                        <p id="dashGuests">100 Asistentes</p>
+                    </div>
+                    <div class="widget">
+                        <h4>Presupuesto Asignado</h4>
+                        <p id="dashTotal" style="color: var(--gold);">$69,000</p>
+                    </div>
+                </div>
+                
+                <div class="timeline">
+                    <h3 style="text-align:center; margin-bottom:20px; font-size:16px; color:var(--text-gray);">Cronograma Automatizado</h3>
+                    <div class="time-item done"><span>✓ Configuración inicial en CASJU</span><span>Completado</span></div>
+                    <div class="time-item done"><span>✓ Análisis predictivo de presupuesto</span><span>Completado</span></div>
+                    <div class="time-item"><span>○ Bloqueo de proveedores seleccionados</span><span>Pendiente</span></div>
+                    <div class="time-item"><span>○ Fecha límite de ejecución</span><span id="dashDate">24/08/2026</span></div>
+                </div>
+                
+                <div style="text-align:center; margin-top:30px;">
+                    <button onclick="clearSession()" class="btn btn-outline" style="font-size:12px; padding:6px 12px;">Reiniciar Simulación de Usuario</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Cargar información guardada dinámicamente
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedQuote = localStorage.getItem('casju_cotizacion');
+            const savedPackage = localStorage.getItem('casju_package');
+
+            if (savedPackage) {
+                const pack = JSON.parse(savedPackage);
+                document.getElementById('dashType').innerText = pack.name;
+                document.getElementById('dashGuests').innerText = "Incluido en Plan";
+                document.getElementById('dashTotal').innerText = pack.price;
+            } else if (savedQuote) {
+                const quote = JSON.parse(savedQuote);
+                document.getElementById('dashType').innerText = `Evento: ${quote.tipo}`;
+                document.getElementById('dashGuests').innerText = `${quote.invitados} Invitados`;
+                document.getElementById('dashTotal').innerText = quote.total;
+                if(quote.fecha) document.getElementById('dashDate').innerText = quote.fecha;
+            }
+        });
+
+        function clearSession() {
+            localStorage.clear();
+            alert("Se han limpiado las selecciones. Regresando a la página de inicio.");
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

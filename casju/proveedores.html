@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASJU - Catálogo de Proveedores</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- NAVBAR GLOBAL -->
+    <header>
+        <div class="container navbar">
+            <!-- CONTENEDOR DEL LOGO INTERACTIVO -->
+            <div class="logo-container">
+                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+                    <img src="/img/WhatsApp Image 2026-06-28 at 11.48.00 AM-Photoroom.png" alt="Logo CASJU" class="nav-logo" onerror="this.style.display='none'">
+                    <div class="logo">CASJU<span>Eventos Integrales</span></div>
+                </a>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="ia-cotizacion.html">¿Cómo funciona?</a></li>
+                    <li><a href="proveedores.html" class="active">Proveedores</a></li>
+                    <li><a href="simulacion.html">Inspiración e IA</a></li>
+                    <li><a href="paquetes.html">Paquetes</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </nav>
+            <div class="nav-buttons">
+                <a href="dashboard.html" class="btn btn-outline">Ver demo</a>
+                <a href="ia-cotizacion.html" class="btn btn-gold">Quiero mi evento</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN PRINCIPAL DEL CATÁLOGO -->
+    <main style="padding-top: 140px; padding-bottom: 80px;">
+        <div class="container">
+            <h1 class="section-title">Catálogo de Proveedores</h1>
+            <p class="section-subtitle">Explora los profesionales verificados e integrados en la plataforma</p>
+            
+            <!-- BARRA DE FILTROS DINÁMICOS -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="todos">Todos</button>
+                <button class="filter-btn" data-filter="buffet">Buffet</button>
+                <button class="filter-btn" data-filter="decoracion">Decoración</button>
+                <button class="filter-btn" data-filter="djs">DJs</button>
+                <button class="filter-btn" data-filter="fotografia">Fotografía</button>
+            </div>
+
+            <!-- CONTENEDOR GRID DE PROVEEDORES (Mínimo 3 opciones por categoría) -->
+            <div class="grid-3" id="catalog-grid">
+                
+                <!-- ==================== OPCIONES: BUFFET ==================== -->
+                <div class="prov-card" data-category="buffet">
+                    <div class="prov-img" style="background-image: url('ruta-a-tu-imagen-buffet.jpg');"></div>
+                    <div class="prov-info">
+                        <div class="prov-cat">Catering & Bebidas</div>
+                        <div class="prov-title">Buffet Gourmet Premium</div>
+                        <div class="prov-meta">
+                            <span class="prov-rating">★ 4.9 (128)</span>
+                            <span>Desde $25,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prov-card" data-category="buffet">
+                    <div class="prov-img" style="background-image: url('ruta-a-tu-imagen-buffet2.jpg');"></div>
+                    <div class="prov-info">
+                        <div class="prov-cat">Catering & Bebidas</div>
+                        <div class="prov-title">Sazones & Banquetes Criollos</div>
+                        <div class="prov-meta">
+                            <span class="prov-rating">★ 4.7 (85)</span>
+                            <span>Desde $15,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prov-card" data-category="buffet">
+                    <div class="prov-img" style="background-image: url('ruta-a-tu-imagen-buffet3.jpg');"></div>
+                    <div class="prov-info">
+                        <div class="prov-cat">Catering & Bebidas</div>
+                        <div class="prov-title">Fusión Internacional Catering</div>
+                        <div class="prov-meta">
+                            <span class="prov-rating">★ 4.8 (64)</span>
+                            <span>Desde $32,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== OPCIONES: DECORACIÓN ==================== -->
+                <div class="prov-card" data-category="decoracion">
+                    <div class="prov-img" style="background-image: url('ruta-a-tu-imagen-decoracion.jpg');"></div>
+                    <div class="prov-info">
+                        <div class="prov-cat">Ambientación</div>
+                        <div class="prov-title">Decoración Cristal & Rosas</div>
+                        <div class="prov-meta">
+                            <span class="prov-rating">★ 4.8 (96)</span>
+                            <span>Desde $18,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prov-card" data-category="decoracion">
+                    <div class="prov-img" style="background-image: url('ruta-a-tu-imagen-decoracion2.jpg');"></div>
+                    <div class="prov-info">
+                        <div class="prov-cat">Ambientación</div>
+                        <div class="prov-title">Estilo Vintage & Luces</div>
+                        <div class="prov-meta">
+                            <span class="prov-rating">★ 4.6 (42)</span>
+                            <span>Desde $12,500</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prov-card" data-category="decoracion">
+                    <div class="prov-img" style="background-image: url('ruta-a-tu-imagen-decoracion3.jpg');"></div>
+                    <div class="prov-info">
+                        <div class="prov-cat">Ambientación</div>
+                        <div class="prov-title">Artesanos del Paisajismo</div>
+                        <div class="prov-meta">
+                            <span class="prov-rating">★ 4.9 (110)</span>
+                            <span>Desde $22,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== OPCIONES: DJs ==================== -->
+                <div class="prov-card" data-category="djs">
+                    <div class="prov-img" style="background-image: url('ruta-a-tu-imagen-dj.jpg');"></div>
+                    <div class="prov-info">
+                        <div class="prov-cat">Audio y Entretenimiento</div>
+                        <div class="prov-title">DJ Pro Beats & Iluminación</div>
+                        <div class="prov-meta">
+                            <span class="prov-rating">★ 4.9 (75)</span>
+                            <span>Desde $10,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prov-card" data-category="djs">
+                    <div class="prov-img" style="background-image: url('ruta-a-tu-imagen-dj2.jpg');"></div>
+                    <div class="prov-info">
+                        <div class="prov-cat">Audio y Entretenimiento</div>
+                        <div class="prov-title">ElectroSound Productions</div>
+                        <div class="prov-meta">
+                            <span class="prov-rating">★ 4.5 (38)</span>
+                            <span>Desde $8,500</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prov-card" data-category="djs">
+                    <div class="prov-img" style="background-image: url('ruta-a-tu-imagen-dj3.jpg');"></div>
+                    <div class="prov-info">
+                        <div class="prov-cat">Audio y Entretenimiento</div>
+                        <div class="prov-title">Orquesta & DJ Conexión Latina</div>
+                        <div class="prov-meta">
+                            <span class="prov-rating">★ 4.8 (92)</span>
+                            <span>Desde $16,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== OPCIONES: FOTOGRAFÍA ==================== -->
+                <div class="prov-card" data-category="fotografia">
+                    <div class="prov-img" style="background-image: url('ruta-a-tu-imagen-foto.jpg');"></div>
+                    <div class="prov-info">
+                        <div class="prov-cat">Fotografía & Video</div>
+                        <div class="prov-title">Focus Studio Matrimonios</div>
+                        <div class="prov-meta">
+                            <span class="prov-rating">★ 4.7 (54)</span>
+                            <span>Desde $15,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prov-card" data-category="fotografia">
+                    <div class="prov-img" style="background-image: url('ruta-a-tu-imagen-foto2.jpg');"></div>
+                    <div class="prov-info">
+                        <div class="prov-cat">Fotografía & Video</div>
+                        <div class="prov-title">Eternity Film & Photo Co.</div>
+                        <div class="prov-meta">
+                            <span class="prov-rating">★ 4.9 (81)</span>
+                            <span>Desde $20,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prov-card" data-category="fotografia">
+                    <div class="prov-img" style="background-image: url('ruta-a-tu-imagen-foto3.jpg');"></div>
+                    <div class="prov-info">
+                        <div class="prov-cat">Fotografía & Video</div>
+                        <div class="prov-title">Destellos de Luz Films</div>
+                        <div class="prov-meta">
+                            <span class="prov-rating">★ 4.6 (29)</span>
+                            <span>Desde $11,000</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- SCRIPT DE FILTRADO INTERACTIVO OPTIMIZADO -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const providerCards = document.querySelectorAll('.prov-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // 1. Quitar la clase activa de todos los botones y asignarla al seleccionado
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    // 2. Capturar el criterio de filtrado
+                    const filterValue = button.getAttribute('data-filter');
+
+                    // 3. Evaluar cada tarjeta del catálogo con transiciones limpias
+                    providerCards.forEach(card => {
+                        const cardCategory = card.getAttribute('data-category');
+
+                        if (filterValue === 'todos' || filterValue === cardCategory) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'scale(1)';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'scale(0.95)';
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

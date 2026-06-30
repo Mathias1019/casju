@@ -1,0 +1,522 @@
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN GLOBAL (Para todas las páginas)
+   ========================================================================== */
+:root {
+    --gold: #efbf5a;
+    --dark-bg: #0b0f19;
+    --card-bg: #111827;
+    --text-white: #ffffff;
+    --text-gray: #9ca3af;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-white);
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Encabezados estándar */
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-gray);
+    font-size: 15px;
+    margin-bottom: 40px;
+}
+
+/* Grilla de 3 columnas reutilizable */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* ==========================================================================
+   2. NAVBAR GLOBAL (Menú de Navegación Fijo)
+   ========================================================================== */
+header {
+    background-color: rgba(11, 15, 25, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+/* ==========================================================================
+   ALINEACIÓN Y AJUSTES DEL LOGO EN EL NAVBAR
+   ========================================================================== */
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+/* Controla el tamaño de la imagen del logo para que no desarme el menú */
+.nav-logo {
+    height: 70px;          /* Ajusta el tamaño ideal en tu menú */
+    width: 70px;           /* Debe tener el mismo ancho y alto para ser un cuadrado perfecto */
+    border-radius: 70%;    /* Este truco recorta las esquinas y lo hace 100% circular */
+    object-fit: cover;     /* Centra y ajusta el logo automáticamente */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Opcional: Un pequeño borde sutil */
+}
+
+/* Ajuste opcional para centrar verticalmente el bloque de texto del logo */
+.logo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul li a {
+    color: var(--text-gray);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    color: var(--gold);
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+}
+
+/* Botones compartidos */
+.btn {
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-block;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-gold {
+    background-color: var(--gold);
+    color: #111;
+    border: none;
+}
+
+.btn-gold:hover {
+    background-color: #dfb050;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid var(--text-gray);
+    color: var(--text-white);
+    margin-right: 10px;
+}
+
+.btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   3. ELEMENTOS DEL INDEX.HTML (Hero Section Corregido)
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    height: 85vh;
+    min-height: 540px;
+    
+    /* IMPORTANTE: Reemplaza 'image_92d9f8.jpg' con tu archivo exacto de imagen local */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('img/fondo.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px; /* Previene colisiones con el menú superior */
+}
+
+.hero-content {
+    max-width: 850px;
+    color: var(--text-white);
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 35px;
+    line-height: 1.6;
+    color: #f3f4f6;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.btn-outline-white {
+    padding: 10px 24px;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.btn-outline-white:hover {
+    background-color: #ffffff;
+    color: var(--dark-bg);
+}
+
+.hero-buttons .btn {
+    margin: 5px 10px;
+}
+
+.welcome-section {
+    padding: 80px 0;
+    background-color: #0d1321;
+}
+
+/* Tarjetas base de la IA */
+.ia-card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.ia-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ==========================================================================
+   4. COMPONENTES DE IA-COTIZACION.HTML (Formularios y Desglose)
+   ========================================================================== */
+.ia-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.step-badge {
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    background-color: var(--gold);
+    color: #111;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    z-index: 5;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-gray);
+    margin-bottom: 5px;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    background-color: #1f2937;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    color: white;
+    font-size: 14px;
+}
+
+.budget-list {
+    margin: 15px 0;
+}
+
+.budget-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 14px;
+}
+
+.budget-total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 18px;
+    color: var(--gold);
+    padding-top: 15px;
+    border-top: 2px dashed rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   5. COMPONENTES DE PROVEEDORES.HTML (Filtros y Catálogo)
+   ========================================================================== */
+.filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background-color: var(--card-bg);
+    color: var(--text-gray);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background-color: var(--gold);
+    color: #111;
+    border-color: var(--gold);
+}
+
+.prov-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease, opacity 0.3s ease; /* Se añadió opacity aquí */
+    opacity: 1; 
+}
+
+.prov-card:hover {
+    transform: translateY(-5px);
+}
+
+.prov-img {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+}
+
+.prov-info {
+    padding: 20px;
+}
+
+.prov-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.prov-cat {
+    color: var(--gold);
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.prov-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 12px;
+}
+
+.prov-rating {
+    color: #f39c12;
+}
+
+/* ==========================================================================
+   6. COMPONENTES DE PAQUETES.HTML (Planes de Precios)
+   ========================================================================== */
+.pack-card {
+    background-color: var(--card-bg);
+    padding: 40px 30px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+}
+
+.pack-card.featured {
+    border: 2px solid var(--gold);
+    transform: scale(1.03);
+}
+
+.pack-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--gold);
+    color: #111;
+    padding: 4px 15px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 20px;
+}
+
+.pack-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.pack-price {
+    font-size: 28px;
+    color: var(--gold);
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.pack-features {
+    list-style: none;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.pack-features li {
+    font-size: 14px;
+    color: #d1d5db;
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.pack-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+}
+
+/* ==========================================================================
+   7. COMPONENTES DE DASHBOARD.HTML (Panel y Cronograma)
+   ========================================================================== */
+.dash-preview {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dash-widgets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.widget {
+    background-color: #1f2937;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--gold);
+}
+
+.widget h4 {
+    font-size: 12px;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.widget p {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.timeline {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    padding-left: 20px;
+    border-left: 2px solid #1f2937;
+}
+
+.time-item {
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    position: relative;
+}
+
+.time-item::before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 3px;
+    width: 10px;
+    height: 10px;
+    background-color: #1f2937;
+    border-radius: 50%;
+    border: 2px solid var(--dark-bg);
+}
+
+.time-item.done::before {
+    background-color: var(--gold);
+}
+
+.time-item span:last-child {
+    color: var(--text-gray);
+    font-size: 12px;
+}

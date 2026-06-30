@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Proveedores - CASJU</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- NAVBAR GLOBAL (Copia este bloque idéntico en cada archivo HTML) -->
+<header>
+    <div class="container navbar">
+        <!-- CONTENEDOR DEL LOGO INTERACTIVO -->
+        <div class="logo-container">
+            <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+                <!-- Usamos la imagen que recortaste. Si está en una carpeta, recuerda poner 'img/logo.png' -->
+                <img src="/img/WhatsApp Image 2026-06-28 at 11.48.00 AM-Photoroom.png" alt="Logo CASJU" class="nav-logo" onerror="this.style.display='none'">
+                <div class="logo">CASJU<span>Eventos Integrales</span></div>
+            </a>
+        </div>
+        
+        <nav>
+            <ul>
+                <!-- Nota: Mueve la clase 'active' al enlace de la página en la que estés trabajando -->
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="ia-cotizacion.html">¿Cómo funciona?</a></li>
+                <li><a href="proveedores.html">Proveedores</a></li>
+                <li><a href="simulacion.html">Inspiración e IA</a></li>
+                <li><a href="paquetes.html">Paquetes</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+        </nav>
+        <div class="nav-buttons">
+            <a href="dashboard.html" class="btn btn-outline">Ver demo</a>
+            <a href="ia-cotizacion.html" class="btn btn-gold">Quiero mi evento</a>
+        </div>
+    </div>
+</header>
+
+    <section style="padding-top: 140px;">
+        <div class="container">
+            <h2 class="section-title">Catálogo de Proveedores</h2>
+            <p class="section-subtitle">Explora los profesionales verificados e integrados en la plataforma</p>
+            
+            <div class="filter-bar">
+                <button class="filter-btn active">Todos</button>
+                <button class="filter-btn">Buffet</button>
+                <button class="filter-btn">Decoración</button>
+                <button class="filter-btn">DJs</button>
+                <button class="filter-btn">Fotografía</button>
+            </div>
+
+            <div class="grid-3">
+                <div class="prov-card">
+                    <div class="prov-img" style="background-image: url('https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=400');"></div>
+                    <div class="prov-info">
+                        <div class="prov-title">Buffet Gourmet Premium</div>
+                        <div class="prov-cat">Catering & Bebidas</div>
+                        <div class="prov-meta"><span class="prov-rating">★ 4.9 (128)</span><span class="prov-price">Desde $25,000</span></div>
+                    </div>
+                </div>
+                <div class="prov-card">
+                    <div class="prov-img" style="background-image: url('https://images.unsplash.com/photo-1519225495810-7512c696505a?q=80&w=400');"></div>
+                    <div class="prov-info">
+                        <div class="prov-title">Decoración Cristal & Rosas</div>
+                        <div class="prov-cat">Ambientación</div>
+                        <div class="prov-meta"><span class="prov-rating">★ 4.8 (96)</span><span class="prov-price">Desde $18,000</span></div>
+                    </div>
+                </div>
+                <div class="prov-card">
+                    <div class="prov-img" style="background-image: url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=400');"></div>
+                    <div class="prov-info">
+                        <div class="prov-title">DJ Pro Beats & Iluminación</div>
+                        <div class="prov-cat">Audio y Entretenimiento</div>
+                        <div class="prov-meta"><span class="prov-rating">★ 4.9 (75)</span><span class="prov-price">Desde $10,000</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
